@@ -146,7 +146,7 @@ header:active{cursor:grabbing}
 .fab{
   position:fixed;z-index:60;top:16px;left:12px;width:46px;height:46px;border-radius:50%;
   border:2px solid var(--y);
-  background:radial-gradient(circle at 30% 25%,#ff2a85aa,#16081e 65%,#2e2404);
+  background:url('logo.png') no-repeat center center / cover;
   color:var(--y);cursor:grab;touch-action:none;
   display:grid;place-items:center;animation:fabPulse 1.6s ease-in-out infinite;
 }
@@ -154,7 +154,7 @@ header:active{cursor:grabbing}
   0%,100%{box-shadow:0 0 12px #ff2a8599,0 0 20px #ffe60055;border-color:var(--p)}
   50%{box-shadow:0 0 20px #ffe600cc,0 0 28px #ff2a8588;border-color:var(--y)}
 }
-.fab span{font-size:18px;filter:drop-shadow(0 0 6px var(--y))}
+.fab span{display:none;}
 .hidden{display:none!important}
 
 
