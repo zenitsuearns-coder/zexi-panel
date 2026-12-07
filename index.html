@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Nezuko × Zenitsu VIP Key Panel</title>
+<title>Nezuko × Zenitsu V5 VIP</title>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Orbitron:wght@800;900&family=Russo+One&display=swap" rel="stylesheet">
 <style>
 :root{--y:#ffe600;--p:#ff2a85;--c:#00f0ff;--bg:#07050d}
@@ -13,7 +13,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);c
 .bg iframe{width:100%;height:100%;border:0;background:#fff}
 
 .panel{
-  position:fixed;z-index:50;top:16px;left:12px;width:246px;max-width:calc(100vw - 20px);
+  position:fixed;z-index:50;top:16px;left:12px;width:242px;max-width:calc(100vw - 20px);
   border-radius:15px;padding:1.5px;
   background:linear-gradient(135deg,var(--p),var(--y),#fff,var(--p));
   background-size:260% 260%;
@@ -64,47 +64,27 @@ header:active{cursor:grabbing}
 }
 .icon:active{transform:scale(.9);background:#ff2a8544}
 
-.content{padding:8px;display:grid;gap:7px;position:relative}
-#boltCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
-.flash{
-  position:absolute;inset:0;pointer-events:none;opacity:0;z-index:11;
-  background:radial-gradient(circle,#fff 0%,var(--y) 35%,var(--p) 75%,transparent 100%);
-}
-.flash.boom{animation:flashBoom .55s ease-out forwards}
-@keyframes flashBoom{0%{opacity:1}30%{opacity:.85}100%{opacity:0}}
+.content{padding:8px;display:grid;gap:7px}
 
+/* VIP Key Gate */
 .key-box{
   padding:10px 8px;border-radius:10px;border:1px solid #ff2a8566;
   background:radial-gradient(circle at 50% 0%,#240d30 0%,#090710 80%);
-  display:grid;gap:8px;text-align:center;position:relative;overflow:hidden;
+  display:grid;gap:7px;text-align:center;
 }
-.key-icon{font-size:22px;filter:drop-shadow(0 0 10px var(--y));animation:zap 1.4s infinite}
 .key-title{
-  font-family:'Orbitron',sans-serif;font-size:9.5px;font-weight:900;letter-spacing:1.4px;
+  font-family:'Orbitron',sans-serif;font-size:9px;font-weight:900;letter-spacing:1.3px;
   background:linear-gradient(90deg,var(--p),#fff,var(--y));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 .key-input{
-  width:100%;padding:8px 10px;border-radius:8px;border:1.5px solid #ffe60066;
-  background:#120b1c;color:#fff;font-family:'Orbitron',sans-serif;font-size:10.5px;
-  text-align:center;letter-spacing:1.2px;outline:none;transition:.2s;
+  width:100%;padding:7px 9px;border-radius:8px;border:1.5px solid #ffe60066;
+  background:#120b1c;color:#fff;font-family:'Orbitron',sans-serif;font-size:10px;
+  text-align:center;letter-spacing:1.1px;outline:none;
 }
-.key-input:focus{border-color:var(--p);box-shadow:0 0 12px #ff2a8566}
+.key-input:focus{border-color:var(--p);box-shadow:0 0 10px #ff2a8566}
 .key-input.err{border-color:#ff2a4b;animation:thunderShake .35s ease}
-.key-msg{font-size:8.5px;color:#ff7aa8;min-height:11px;font-weight:700}
-
-.unlock-banner{
-  padding:22px 8px;border-radius:10px;border:1.5px solid var(--y);
-  background:radial-gradient(circle,#2b1a06,#14081a);text-align:center;
-  animation:unlockPop .45s cubic-bezier(.15,1.45,.3,1) both;
-}
-@keyframes unlockPop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
-.unlock-txt{
-  font-family:'Russo One',sans-serif;font-size:19px;letter-spacing:1.5px;
-  background:linear-gradient(90deg,var(--y),#fff,var(--p));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 0 12px var(--y));
-}
+.key-msg{font-size:8px;color:#ff7aa8;min-height:10px;font-weight:700}
 
 .period{
   display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:9px;
@@ -125,10 +105,20 @@ header:active{cursor:grabbing}
   display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
   box-shadow:inset 0 0 22px #ff2a8526,inset 0 0 14px #ffe60018;
 }
+#boltCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+.flash{
+  position:absolute;inset:0;pointer-events:none;opacity:0;z-index:4;
+  background:radial-gradient(circle,#fff 0%,var(--y) 35%,var(--p) 75%,transparent 100%);
+}
+.flash.boom{animation:flashBoom .5s ease-out forwards}
+@keyframes flashBoom{0%{opacity:1}30%{opacity:.85}100%{opacity:0}}
+
 .title{
   font-family:'Orbitron',sans-serif;font-size:7.5px;letter-spacing:1.6px;
   color:#e0b8cf;font-weight:800;position:relative;z-index:2;
 }
+
 .value-wrap{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0;position:relative;z-index:2}
 .value{
   font-family:'Russo One',sans-serif;font-size:26px;letter-spacing:1.6px;
@@ -176,10 +166,10 @@ header:active{cursor:grabbing}
 .foot{display:flex;justify-content:space-between;color:#b897ad;font-size:8px;font-weight:700;letter-spacing:.4px}
 
 .fab{
-  position:fixed;z-index:60;top:16px;left:12px;width:48px;height:48px;border-radius:50%;
+  position:fixed;z-index:60;top:16px;left:12px;width:46px;height:46px;border-radius:50%;
   border:2px solid var(--y);padding:0;overflow:hidden;
   background:radial-gradient(circle at 30% 25%,#ff2a85aa,#16081e 65%,#2e2404);
-  cursor:grab;touch-action:none;
+  color:var(--y);cursor:grab;touch-action:none;
   display:grid;place-items:center;animation:fabPulse 1.6s ease-in-out infinite;
 }
 @keyframes fabPulse{
@@ -196,7 +186,7 @@ header:active{cursor:grabbing}
 <section class="panel" id="panel">
   <div class="inner">
     <header id="head">
-      <div class="brand"><span class="bolt">⚡</span> NEZUKO × ZEXI <span class="tag">VIP</span></div>
+      <div class="brand"><span class="bolt">⚡</span> NEZUKO × ZEXI <span class="tag">V5</span></div>
       <div class="actions">
         <button class="icon" id="snd" title="Toggle Sound">🔊</button>
         <button class="icon" id="min" title="Minimize">−</button>
@@ -204,22 +194,12 @@ header:active{cursor:grabbing}
       </div>
     </header>
 
-    <div class="content" id="panelBody">
-      <canvas id="boltCanvas"></canvas>
-      <div class="flash" id="flash"></div>
-
+    <div class="content">
       <div id="keyGate" class="key-box">
-        <div class="key-icon">🔐</div>
-        <div class="key-title">ENTER VIP ACCESS KEY</div>
+        <div class="key-title">🔐 ENTER VIP ACCESS KEY</div>
         <input type="text" id="keyInput" class="key-input" placeholder="ZEXI-VIP-XXXX" autocomplete="off">
         <button class="primary" id="unlockBtn">⚡ UNLOCK PANEL</button>
         <div class="key-msg" id="keyMsg">Enter key provided by Zexi</div>
-      </div>
-
-      <div id="unlockAnim" class="unlock-banner hidden">
-        <div style="font-size:26px;margin-bottom:4px">⚡🌸</div>
-        <div class="unlock-txt">ACCESS GRANTED</div>
-        <div class="sub" style="margin-top:4px">Initializing Thunder Engine…</div>
       </div>
 
       <div id="mainApp" class="hidden" style="display:grid;gap:7px">
@@ -235,6 +215,9 @@ header:active{cursor:grabbing}
         </div>
 
         <div class="result" id="resBox">
+          <canvas id="boltCanvas"></canvas>
+          <div class="flash" id="flash"></div>
+
           <div id="ready">
             <div class="title">THUNDERCLAP ENGINE</div>
             <div class="value-wrap"><div class="value ready-txt">READY</div></div>
@@ -268,7 +251,7 @@ header:active{cursor:grabbing}
   </div>
 </section>
 
-<button class="fab hidden" id="fab" title="Open Panel"><img src="logo.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.outerHTML='<span style=font-size:20px;color:#ffe600>⚡</span>'"></button>
+<button class="fab hidden" id="fab" title="Open Panel"><img src="logo.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.outerHTML='<span style=font-size:18px;color:#ffe600>⚡</span>'"></button>
 
 <script>
 (()=>{
@@ -276,37 +259,53 @@ header:active{cursor:grabbing}
   const VALID_KEYS=['ZEXI-VIP-2026','ZENITSU-999','NEZUKO-777'];
 
   const $=x=>document.getElementById(x);
-  const frame=$('backgroundFrame'),panel=$('panel'),fab=$('fab'),panelBody=$('panelBody');
+  const frame=$('backgroundFrame'),panel=$('panel'),fab=$('fab'),resBox=$('resBox');
   const canvas=$('boltCanvas'),ctx=canvas.getContext('2d');
   frame.src=TARGET_URL;
 
-  const STORE_KEY='nezuko_zexi_lock_v7';
-  const AUTH_KEY='nezuko_zexi_vip_unlocked_v7';
+  const KEY='nezuko_zexi_lock_v5';
+  const AUTH_KEY='nezuko_zexi_vip_v5';
   let busy=false,drag=null,suppress=false,lastPeriod='',soundOn=true,audioCtx=null;
   const customTune=new Audio('tune.mp3');
+  customTune.preload='auto';
 
-  function playThunder(type){
-    if(!soundOn)return;
+  function playSynthFallback(type){
     try{
-      if(type==='charge'){
-        customTune.currentTime=0;
-        customTune.play().catch(()=>{});
-        return;
-      }
       if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
       if(audioCtx.state==='suspended')audioCtx.resume();
       const now=audioCtx.currentTime;
-      const bufSize=audioCtx.sampleRate*0.55;
-      const buf=audioCtx.createBuffer(1,bufSize,audioCtx.sampleRate);
-      const data=buf.getChannelData(0);
-      for(let i=0;i<bufSize;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(bufSize*0.28));
-      const noise=audioCtx.createBufferSource();noise.buffer=buf;
-      const filt=audioCtx.createBiquadFilter();filt.type='lowpass';filt.frequency.setValueAtTime(1600,now);
-      filt.frequency.exponentialRampToValueAtTime(120,now+0.5);
-      const ng=audioCtx.createGain();ng.gain.setValueAtTime(0.35,now);ng.gain.exponentialRampToValueAtTime(0.001,now+0.55);
-      noise.connect(filt);filt.connect(ng);ng.connect(audioCtx.destination);
-      noise.start(now);
+      if(type==='charge'){
+        const osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+        osc.type='sawtooth';osc.frequency.setValueAtTime(140,now);
+        osc.frequency.exponentialRampToValueAtTime(720,now+0.9);
+        g.gain.setValueAtTime(0.06,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.95);
+        osc.connect(g);g.connect(audioCtx.destination);osc.start(now);osc.stop(now+0.95);
+      }else{
+        const bufSize=audioCtx.sampleRate*0.55;
+        const buf=audioCtx.createBuffer(1,bufSize,audioCtx.sampleRate);
+        const data=buf.getChannelData(0);
+        for(let i=0;i<bufSize;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(bufSize*0.28));
+        const noise=audioCtx.createBufferSource();noise.buffer=buf;
+        const filt=audioCtx.createBiquadFilter();filt.type='lowpass';filt.frequency.setValueAtTime(1600,now);
+        filt.frequency.exponentialRampToValueAtTime(120,now+0.5);
+        const ng=audioCtx.createGain();ng.gain.setValueAtTime(0.35,now);ng.gain.exponentialRampToValueAtTime(0.001,now+0.55);
+        noise.connect(filt);filt.connect(ng);ng.connect(audioCtx.destination);noise.start(now);
+      }
     }catch(e){}
+  }
+
+  function playThunder(type){
+    if(!soundOn)return;
+    if(type==='charge'){
+      try{
+        customTune.pause();
+        customTune.currentTime=0;
+        const p=customTune.play();
+        if(p&&p.catch)p.catch(()=>playSynthFallback('charge'));
+      }catch(e){playSynthFallback('charge')}
+    }else if(customTune.paused){
+      playSynthFallback('strike');
+    }
   }
 
   $('snd').onclick=()=>{
@@ -316,19 +315,19 @@ header:active{cursor:grabbing}
   };
 
   function syncCanvas(){
-    canvas.width=panelBody.clientWidth||230;
-    canvas.height=panelBody.clientHeight||180;
+    canvas.width=resBox.clientWidth||220;
+    canvas.height=resBox.clientHeight||94;
   }
   function drawBolt(x1,y1,x2,y2,color,width,depth=0){
     const segs=7;
     ctx.beginPath();ctx.moveTo(x1,y1);
     for(let i=1;i<segs;i++){
       const t=i/segs;
-      const nx=x1+(x2-x1)*t+(Math.random()-0.5)*28;
-      const ny=y1+(y2-y1)*t+(Math.random()-0.5)*24;
+      const nx=x1+(x2-x1)*t+(Math.random()-0.5)*26;
+      const ny=y1+(y2-y1)*t+(Math.random()-0.5)*22;
       ctx.lineTo(nx,ny);
       if(depth<1&&Math.random()>0.55){
-        drawBolt(nx,ny,nx+(Math.random()-0.5)*50,ny+(Math.random()-0.5)*40,color,width*0.5,depth+1);
+        drawBolt(nx,ny,nx+(Math.random()-0.5)*48,ny+(Math.random()-0.5)*36,color,width*0.5,depth+1);
       }
     }
     ctx.lineTo(x2,y2);
@@ -341,71 +340,49 @@ header:active{cursor:grabbing}
     syncCanvas();
     ctx.clearRect(0,0,canvas.width,canvas.height);
     const w=canvas.width,h=canvas.height;
-    const count=heavy?6:2;
+    const count=heavy?5:2;
     for(let i=0;i<count;i++){
       const col=i%2===0?'#ffe600':'#ff2a85';
-      if(Math.random()>0.45){
-        drawBolt(0,Math.random()*h,w,Math.random()*h,col,heavy?2.2:1.3);
+      const horiz=Math.random()>0.45;
+      if(horiz){
+        drawBolt(0,Math.random()*h,w,Math.random()*h,col,heavy?2.1:1.3);
       }else{
-        drawBolt(Math.random()*w,0,Math.random()*w,h,col,heavy?2.2:1.3);
+        drawBolt(Math.random()*w,0,Math.random()*w,h,col,heavy?2.1:1.3);
       }
     }
     clearTimeout(boltClearTimer);
-    boltClearTimer=setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),heavy?240:110);
+    boltClearTimer=setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),heavy?220:110);
   }
 
-  function triggerThunderFX(withSlam=true){
-    playThunder('strike');
-    const f=$('flash'),v=$('value');
-    f.classList.remove('boom');panel.classList.remove('shake');
-    if(withSlam)v.classList.remove('slam');
-    void f.offsetWidth;
-    f.classList.add('boom');panel.classList.add('shake');
-    if(withSlam)v.classList.add('slam');
-    strikeLightning(true);
-    setTimeout(()=>strikeLightning(true),110);
-    setTimeout(()=>strikeLightning(false),240);
-  }
+  setInterval(()=>{if(!busy&&!panel.classList.contains('hidden')&&!$('mainApp').classList.contains('hidden')&&Math.random()>0.45)strikeLightning(false)},2600);
 
-  function openMainPanel(animate=false){
+  function unlockPanel(withFX=false){
     $('keyGate').classList.add('hidden');
-    if(animate){
-      $('unlockAnim').classList.remove('hidden');
-      triggerThunderFX(false);
-      setTimeout(()=>{
-        $('unlockAnim').classList.add('hidden');
-        $('mainApp').classList.remove('hidden');
-        $('lock').textContent='VIP ACTIVE ✓';
-      },1150);
-    }else{
-      $('unlockAnim').classList.add('hidden');
-      $('mainApp').classList.remove('hidden');
-      $('lock').textContent='VIP ACTIVE ✓';
+    $('mainApp').classList.remove('hidden');
+    $('lock').textContent='STANDBY';
+    if(withFX){
+      playThunder('charge');
+      panel.classList.remove('shake');void panel.offsetWidth;panel.classList.add('shake');
+      setTimeout(()=>strikeLightning(true),120);
     }
   }
+  try{if(localStorage.getItem(AUTH_KEY)==='1')unlockPanel(false)}catch(e){}
 
-  try{if(localStorage.getItem(AUTH_KEY)==='1')openMainPanel(false)}catch(e){}
-
-  function verifyKey(){
-    const raw=$('keyInput').value.trim().toUpperCase();
-    if(!raw){
-      $('keyMsg').textContent='Please enter a key first!';
-      $('keyInput').classList.remove('err');void $('keyInput').offsetWidth;$('keyInput').classList.add('err');
-      return;
-    }
-    if(VALID_KEYS.includes(raw)){
+  function checkKey(){
+    const val=$('keyInput').value.trim().toUpperCase();
+    if(VALID_KEYS.includes(val)){
       try{localStorage.setItem(AUTH_KEY,'1')}catch(e){}
-      openMainPanel(true);
+      unlockPanel(true);
     }else{
       $('keyMsg').textContent='❌ Invalid Key! Contact Zexi';
       $('keyInput').classList.remove('err');void $('keyInput').offsetWidth;$('keyInput').classList.add('err');
     }
   }
-  $('unlockBtn').onclick=verifyKey;
-  $('keyInput').onkeydown=e=>{if(e.key==='Enter')verifyKey()};
+  $('unlockBtn').onclick=checkKey;
+  $('keyInput').onkeydown=e=>{if(e.key==='Enter')checkKey()};
 
-  function store(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'{}')}catch(e){return {}}}
-  function save(x){try{localStorage.setItem(STORE_KEY,JSON.stringify(x))}catch(e){}}
+  function store(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function save(x){try{localStorage.setItem(KEY,JSON.stringify(x))}catch(e){}}
 
   function getTimeState(){
     const now=new Date();
@@ -423,6 +400,17 @@ header:active{cursor:grabbing}
     $('dots').innerHTML=(map[n]||[]).map(c=>`<span class="dot" style="background:${c};color:${c}"></span>`).join('');
   }
 
+  function triggerThunderFX(){
+    playThunder('strike');
+    const f=$('flash'),v=$('value');
+    f.classList.remove('boom');panel.classList.remove('shake');v.classList.remove('slam');
+    void f.offsetWidth;
+    f.classList.add('boom');panel.classList.add('shake');v.classList.add('slam');
+    strikeLightning(true);
+    setTimeout(()=>strikeLightning(true),110);
+    setTimeout(()=>strikeLightning(false),240);
+  }
+
   function show(res,withFX=false){
     $('ready').classList.add('hidden');
     $('loading').classList.add('hidden');
@@ -432,7 +420,7 @@ header:active{cursor:grabbing}
     $('next').disabled=false;
     $('next').textContent='⚡ VIEW LOCKED';
     $('lock').textContent='LOCKED ✓';
-    if(withFX)triggerThunderFX(true);
+    if(withFX)triggerThunderFX();
   }
 
   function paint(pid){
@@ -444,14 +432,14 @@ header:active{cursor:grabbing}
     $('loading').classList.add('hidden');
     $('next').disabled=false;
     $('next').textContent='⚡ THUNDER STRIKE';
-    if(!$('mainApp').classList.contains('hidden'))$('lock').textContent='VIP ACTIVE ✓';
+    if(!$('mainApp').classList.contains('hidden'))$('lock').textContent='STANDBY';
   }
 
   $('next').onclick=()=>{
     if(busy)return;
     const {pid}=getTimeState();
     const old=store()[pid];
-    if(old){show(old,true);return}
+    if(old){playThunder('charge');show(old,true);return}
     busy=true;
     playThunder('charge');
     $('next').disabled=true;
@@ -478,7 +466,7 @@ header:active{cursor:grabbing}
       data[pid]=res;
       save(data);
       show(res,true);
-    },1100);
+    },1250);
   };
 
   function clamp(el,x,y){
