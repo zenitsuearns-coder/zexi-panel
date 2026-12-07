@@ -407,7 +407,7 @@ header:active{cursor:grabbing}
     if(busy)return;
     const {pid}=getTimeState();
     const old=store()[pid];
-    if(old){show(old,true);return}
+    if(old){if(soundOn){try{customTune.pause();customTune.currentTime=2.9;customTune.play().catch(()=>{})}catch(e){}}show(old,true);return}
     busy=true;
     playCustomTune();
     $('next').disabled=true;
