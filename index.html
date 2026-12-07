@@ -269,6 +269,24 @@ header:active{cursor:grabbing}
   const customTune=new Audio('tune.mp3');
   customTune.preload='auto';
 
+  function playWrongBuzz(){
+    if(!soundOn)return;
+    try{
+      const ac=new (window.AudioContext||window.webkitAudioContext)();
+      const now=ac.currentTime;
+      [0,0.13].forEach(offset=>{
+        const osc=ac.createOscillator(),g=ac.createGain();
+        osc.type="sawtooth";
+        osc.frequency.setValueAtTime(165,now+offset);
+        osc.frequency.exponentialRampToValueAtTime(110,now+offset+0.09);
+        g.gain.setValueAtTime(0.28,now+offset);
+        g.gain.exponentialRampToValueAtTime(0.001,now+offset+0.1);
+        osc.connect(g);g.connect(ac.destination);
+        osc.start(now+offset);osc.stop(now+offset+0.1);
+      });
+    }catch(e){}
+  }
+
   function playCustomTune(){
     if(!soundOn)return;
     try{
@@ -407,7 +425,7 @@ header:active{cursor:grabbing}
     if(busy)return;
     const {pid}=getTimeState();
     const old=store()[pid];
-    if(old){if(soundOn){try{customTune.pause();customTune.currentTime=2.9;customTune.play().catch(()=>{})}catch(e){}}show(old,true);return}
+    if(old){playWrongBuzz();show(old,true);return}
     busy=true;
     playCustomTune();
     $('next').disabled=true;
