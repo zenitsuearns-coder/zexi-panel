@@ -373,9 +373,9 @@ header:active{cursor:grabbing}
 
   function getTimeState(){
     const now=new Date();
-    const y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0');
-    const mins=now.getHours()*60+now.getMinutes()+1;
-    return {pid:`${y}${m}${d}10001${String(mins).padStart(4,'0')}`,secLeft:59-now.getSeconds()};
+    const y=now.getUTCFullYear(),m=String(now.getUTCMonth()+1).padStart(2,'0'),d=String(now.getUTCDate()).padStart(2,'0');
+    const mins=now.getUTCHours()*60+now.getUTCMinutes()+1;
+    return {pid:`${y}${m}${d}10001${String(mins).padStart(4,'0')}`,secLeft:59-now.getUTCSeconds()};
   }
 
   function renderDots(n){
