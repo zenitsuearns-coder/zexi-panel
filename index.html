@@ -73,7 +73,6 @@ header:active{cursor:grabbing}
 .flash.boom{animation:flashBoom .55s ease-out forwards}
 @keyframes flashBoom{0%{opacity:1}30%{opacity:.85}100%{opacity:0}}
 
-/* VIP Key Gate */
 .key-box{
   padding:10px 8px;border-radius:10px;border:1px solid #ff2a8566;
   background:radial-gradient(circle at 50% 0%,#240d30 0%,#090710 80%);
@@ -94,16 +93,12 @@ header:active{cursor:grabbing}
 .key-input.err{border-color:#ff2a4b;animation:thunderShake .35s ease}
 .key-msg{font-size:8.5px;color:#ff7aa8;min-height:11px;font-weight:700}
 
-/* Unlock Success Burst */
 .unlock-banner{
   padding:22px 8px;border-radius:10px;border:1.5px solid var(--y);
   background:radial-gradient(circle,#2b1a06,#14081a);text-align:center;
   animation:unlockPop .45s cubic-bezier(.15,1.45,.3,1) both;
 }
-@keyframes unlockPop{
-  0%{opacity:0;transform:scale(.6)}
-  100%{opacity:1;transform:scale(1)}
-}
+@keyframes unlockPop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
 .unlock-txt{
   font-family:'Russo One',sans-serif;font-size:19px;letter-spacing:1.5px;
   background:linear-gradient(90deg,var(--y),#fff,var(--p));
@@ -182,8 +177,8 @@ header:active{cursor:grabbing}
 
 .fab{
   position:fixed;z-index:60;top:16px;left:12px;width:48px;height:48px;border-radius:50%;
-  border:2px solid var(--y);
-  background:url('logo.png') no-repeat center center / cover,radial-gradient(circle at 30% 25%,#ff2a85aa,#16081e 65%,#2e2404);
+  border:2px solid var(--y);padding:0;overflow:hidden;
+  background:radial-gradient(circle at 30% 25%,#ff2a85aa,#16081e 65%,#2e2404);
   cursor:grab;touch-action:none;
   display:grid;place-items:center;animation:fabPulse 1.6s ease-in-out infinite;
 }
@@ -213,7 +208,6 @@ header:active{cursor:grabbing}
       <canvas id="boltCanvas"></canvas>
       <div class="flash" id="flash"></div>
 
-      <!-- 1. VIP KEY GATE -->
       <div id="keyGate" class="key-box">
         <div class="key-icon">🔐</div>
         <div class="key-title">ENTER VIP ACCESS KEY</div>
@@ -222,14 +216,12 @@ header:active{cursor:grabbing}
         <div class="key-msg" id="keyMsg">Enter key provided by Zexi</div>
       </div>
 
-      <!-- 2. UNLOCK ANIMATION -->
       <div id="unlockAnim" class="unlock-banner hidden">
         <div style="font-size:26px;margin-bottom:4px">⚡🌸</div>
         <div class="unlock-txt">ACCESS GRANTED</div>
         <div class="sub" style="margin-top:4px">Initializing Thunder Engine…</div>
       </div>
 
-      <!-- 3. MAIN MOD PANEL -->
       <div id="mainApp" class="hidden" style="display:grid;gap:7px">
         <div class="period">
           <div>
@@ -276,12 +268,11 @@ header:active{cursor:grabbing}
   </div>
 </section>
 
-<button class="fab hidden" id="fab" title="Open Panel"></button>
+<button class="fab hidden" id="fab" title="Open Panel"><img src="logo.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.outerHTML='<span style=font-size:20px;color:#ffe600>⚡</span>'"></button>
 
 <script>
 (()=>{
   const TARGET_URL='https://6eclubx3e.com/register?inviteCode=ZPTEWYN&from=webphl';
-  // Yahan apni VIP Keys add ya edit kar sakte ho:
   const VALID_KEYS=['ZEXI-VIP-2026','ZENITSU-999','NEZUKO-777'];
 
   const $=x=>document.getElementById(x);
@@ -289,48 +280,40 @@ header:active{cursor:grabbing}
   const canvas=$('boltCanvas'),ctx=canvas.getContext('2d');
   frame.src=TARGET_URL;
 
-  const STORE_KEY='nezuko_zexi_lock_v6';
-  const AUTH_KEY='nezuko_zexi_vip_unlocked';
+  const STORE_KEY='nezuko_zexi_lock_v7';
+  const AUTH_KEY='nezuko_zexi_vip_unlocked_v7';
   let busy=false,drag=null,suppress=false,lastPeriod='',soundOn=true,audioCtx=null;
+  const customTune=new Audio('tune.mp3');
 
   function playThunder(type){
     if(!soundOn)return;
     try{
+      if(type==='charge'){
+        customTune.currentTime=0;
+        customTune.play().catch(()=>{});
+        return;
+      }
       if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
       if(audioCtx.state==='suspended')audioCtx.resume();
       const now=audioCtx.currentTime;
-
-      if(type==='charge'){
-        const osc=audioCtx.createOscillator(),g=audioCtx.createGain();
-        osc.type='sawtooth';
-        osc.frequency.setValueAtTime(140,now);
-        osc.frequency.exponentialRampToValueAtTime(720,now+0.9);
-        g.gain.setValueAtTime(0.06,now);
-        g.gain.exponentialRampToValueAtTime(0.001,now+0.95);
-        osc.connect(g);g.connect(audioCtx.destination);
-        osc.start(now);osc.stop(now+0.95);
-      }else{
-        const bufSize=audioCtx.sampleRate*0.55;
-        const buf=audioCtx.createBuffer(1,bufSize,audioCtx.sampleRate);
-        const data=buf.getChannelData(0);
-        for(let i=0;i<bufSize;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(bufSize*0.28));
-        const noise=audioCtx.createBufferSource();noise.buffer=buf;
-        const filt=audioCtx.createBiquadFilter();filt.type='lowpass';filt.frequency.setValueAtTime(1600,now);
-        filt.frequency.exponentialRampToValueAtTime(120,now+0.5);
-        const ng=audioCtx.createGain();ng.gain.setValueAtTime(0.35,now);ng.gain.exponentialRampToValueAtTime(0.001,now+0.55);
-        noise.connect(filt);filt.connect(ng);ng.connect(audioCtx.destination);
-        noise.start(now);
-
-        const sub=audioCtx.createOscillator(),sg=audioCtx.createGain();
-        sub.type='triangle';sub.frequency.setValueAtTime(130,now);sub.frequency.exponentialRampToValueAtTime(34,now+0.35);
-        sg.gain.setValueAtTime(0.32,now);sg.gain.exponentialRampToValueAtTime(0.001,now+0.38);
-        sub.connect(sg);sg.connect(audioCtx.destination);
-        sub.start(now);sub.stop(now+0.38);
-      }
+      const bufSize=audioCtx.sampleRate*0.55;
+      const buf=audioCtx.createBuffer(1,bufSize,audioCtx.sampleRate);
+      const data=buf.getChannelData(0);
+      for(let i=0;i<bufSize;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/(bufSize*0.28));
+      const noise=audioCtx.createBufferSource();noise.buffer=buf;
+      const filt=audioCtx.createBiquadFilter();filt.type='lowpass';filt.frequency.setValueAtTime(1600,now);
+      filt.frequency.exponentialRampToValueAtTime(120,now+0.5);
+      const ng=audioCtx.createGain();ng.gain.setValueAtTime(0.35,now);ng.gain.exponentialRampToValueAtTime(0.001,now+0.55);
+      noise.connect(filt);filt.connect(ng);ng.connect(audioCtx.destination);
+      noise.start(now);
     }catch(e){}
   }
 
-  $('snd').onclick=()=>{soundOn=!soundOn;$('snd').textContent=soundOn?'🔊':'🔇'};
+  $('snd').onclick=()=>{
+    soundOn=!soundOn;
+    $('snd').textContent=soundOn?'🔊':'🔇';
+    if(!soundOn)customTune.pause();
+  };
 
   function syncCanvas(){
     canvas.width=panelBody.clientWidth||230;
@@ -384,7 +367,6 @@ header:active{cursor:grabbing}
     setTimeout(()=>strikeLightning(false),240);
   }
 
-  // Key Verification & Unlock Flow
   function openMainPanel(animate=false){
     $('keyGate').classList.add('hidden');
     if(animate){
@@ -402,10 +384,7 @@ header:active{cursor:grabbing}
     }
   }
 
-  // Check if already unlocked earlier
-  try{
-    if(localStorage.getItem(AUTH_KEY)==='1')openMainPanel(false);
-  }catch(e){}
+  try{if(localStorage.getItem(AUTH_KEY)==='1')openMainPanel(false)}catch(e){}
 
   function verifyKey(){
     const raw=$('keyInput').value.trim().toUpperCase();
