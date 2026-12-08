@@ -225,7 +225,7 @@ header:active{cursor:grabbing}
 
           <div id="loading" class="hidden">
             <div class="title">⚡ FIRST FORM: CHARGING…</div>
-            <div class="scramble" id="scramble">BIG 8</div>
+            <div class="scramble" id="scramble">GREEN 7</div>
             <div class="scan"><i></i></div>
           </div>
 
@@ -255,8 +255,9 @@ header:active{cursor:grabbing}
 <script>
 (()=>{
   const TARGET_URL='https://6eclubx3e.com/register?inviteCode=ZPTEWYN&from=webphl';
+  const FB="https://sukuna-wingo-1-default-rtdb.firebaseio.com";
   const VALID_KEYS=['ZEXI-VIP-2026','ZENITSU-999','NEZUKO-777'];
-  const TUNE_DROP_MS=3250; // Exact 4.0s "tondon" beat drop in tune.mp3
+  const TUNE_DROP_MS=3250;
 
   const $=x=>document.getElementById(x);
   const frame=$('backgroundFrame'),panel=$('panel'),fab=$('fab'),resBox=$('resBox');
@@ -265,23 +266,24 @@ header:active{cursor:grabbing}
 
   const KEY='nezuko_zexi_lock_v9';
   const AUTH_KEY='nezuko_zexi_vip_v8';
-  let busy=false,drag=null,suppress=false,lastPeriod='',soundOn=true;
+  let busy=false,drag=null,suppress=false,lastPeriod='',soundOn=true,sharedAC=null;
   const customTune=new Audio('tune.mp3');
   customTune.preload='auto';
 
   function playWrongBuzz(){
     if(!soundOn)return;
     try{
-      const ac=new (window.AudioContext||window.webkitAudioContext)();
-      const now=ac.currentTime;
+      if(!sharedAC)sharedAC=new (window.AudioContext||window.webkitAudioContext)();
+      if(sharedAC.state==="suspended")sharedAC.resume();
+      const now=sharedAC.currentTime;
       [0,0.13].forEach(offset=>{
-        const osc=ac.createOscillator(),g=ac.createGain();
+        const osc=sharedAC.createOscillator(),g=sharedAC.createGain();
         osc.type="sawtooth";
         osc.frequency.setValueAtTime(165,now+offset);
         osc.frequency.exponentialRampToValueAtTime(110,now+offset+0.09);
         g.gain.setValueAtTime(0.28,now+offset);
         g.gain.exponentialRampToValueAtTime(0.001,now+offset+0.1);
-        osc.connect(g);g.connect(ac.destination);
+        osc.connect(g);g.connect(sharedAC.destination);
         osc.start(now+offset);osc.stop(now+offset+0.1);
       });
     }catch(e){}
@@ -292,7 +294,8 @@ header:active{cursor:grabbing}
     try{
       customTune.pause();
       customTune.currentTime=0;
-      customTune.play().catch(()=>{});
+      const p=customTune.play();
+      if(p)p.catch(()=>{customTune.load();customTune.play().catch(()=>{})});
     }catch(e){}
   }
 
@@ -437,7 +440,7 @@ header:active{cursor:grabbing}
 
     const scramTimer=setInterval(()=>{
       const rn=Math.floor(Math.random()*10);
-      $('scramble').textContent=(rn<=4?'SMALL ':'BIG ')+rn;
+      $('scramble').textContent=([1,3,5,7,9].includes(rn)?'GREEN ':'RED ')+rn;
       if(Math.random()>0.35)strikeLightning(false);
     },85);
 
@@ -446,7 +449,6 @@ header:active{cursor:grabbing}
       busy=false;
       const cur=getTimeState().pid;
       if(cur!==pid){paint(cur);return}
-      const FB="https://sukuna-wingo-1-default-rtdb.firebaseio.com";
       try{
         const r=await fetch(FB+"/predictions/"+pid+".json");
         let res=await r.json();
