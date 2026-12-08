@@ -424,6 +424,22 @@ header:active{cursor:grabbing}
     if(!$('mainApp').classList.contains('hidden'))$('lock').textContent='STANDBY';
   }
 
+  async function resolvePeriodResult(pid){
+    try{
+      const r=await fetch(FB+"/predictions/"+pid+".json");
+      let res=await r.json();
+      if(!res||!res.size){
+        const n=Math.floor(Math.random()*10);
+        res={number:n,size:[1,3,5,7,9].includes(n)?"GREEN":"RED",period:pid,time:new Date().toISOString()};
+        await fetch(FB+"/predictions/"+pid+".json",{method:"PUT",body:JSON.stringify(res)});
+      }
+      return res;
+    }catch(e){
+      const n=Math.floor(Math.random()*10);
+      return {number:n,size:[1,3,5,7,9].includes(n)?"GREEN":"RED"};
+    }
+  }
+
   $('next').onclick=()=>{
     if(busy)return;
     const {pid}=getTimeState();
@@ -431,6 +447,7 @@ header:active{cursor:grabbing}
     if(old){playWrongBuzz();show(old,true);return}
     busy=true;
     playCustomTune();
+    const resPromise=resolvePeriodResult(pid);
     $('next').disabled=true;
     $('next').textContent='⚡ CHARGING…';
     $('ready').classList.add('hidden');
@@ -445,26 +462,13 @@ header:active{cursor:grabbing}
     },85);
 
     setTimeout(async()=>{
+      const res=await resPromise;
       clearInterval(scramTimer);
       busy=false;
       const cur=getTimeState().pid;
       if(cur!==pid){paint(cur);return}
-      try{
-        const r=await fetch(FB+"/predictions/"+pid+".json");
-        let res=await r.json();
-        if(!res||!res.size){
-          const n=Math.floor(Math.random()*10);
-          res={number:n,size:[1,3,5,7,9].includes(n)?"GREEN":"RED",period:pid,time:new Date().toISOString()};
-          await fetch(FB+"/predictions/"+pid+".json",{method:"PUT",body:JSON.stringify(res)});
-        }
-        const data=store();data[pid]=res;save(data);
-        show(res,true);
-      }catch(e){
-        const n=Math.floor(Math.random()*10);
-        const res={number:n,size:[1,3,5,7,9].includes(n)?"GREEN":"RED"};
-        const data=store();data[pid]=res;save(data);
-        show(res,true);
-      }
+      const data=store();data[pid]=res;save(data);
+      show(res,true);
     },TUNE_DROP_MS);
   };
 
